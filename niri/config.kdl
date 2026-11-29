@@ -128,7 +128,7 @@ overview {
 // https://niri-wm.github.io/niri/Configuration:-Layout
 layout {
     // Set gaps around windows in logical pixels.
-    gaps 10
+    gaps 0
 
     // When to center a column when changing focus, options are:
     // - "never", default behavior, focusing an off-screen column will keep at the left
@@ -136,16 +136,21 @@ layout {
     // - "always", the focused column will always be centered.
     // - "on-overflow", focusing a column will center it if it doesn't fit
     //   together with the previously focused column.
-    center-focused-column "never"
+    center-focused-column "on-overflow"
 
     // You can customize the widths that "switch-preset-column-width" (Mod+R) toggles between.
     preset-column-widths {
         // Proportion sets the width as a fraction of the output width, taking gaps into account.
         // For example, you can perfectly fit four windows sized "proportion 0.25" on an output.
         // The default preset widths are 1/3, 1/2 and 2/3 of the output.
-	proportion 0.25
+	proportion 0.20
+	proportion 0.30
+        proportion 0.40
         proportion 0.50
-	proportion 0.75
+	proportion 0.60
+	proportion 0.70
+	proportion 0.80
+	proportion 0.90
         proportion 1.00
 
         // Fixed sets the width in logical pixels exactly.
@@ -214,11 +219,11 @@ layout {
     border {
         // The settings are the same as for the focus ring.
         // If you enable the border, you probably want to disable the focus ring.
-        on
+        off
 
         width 1
-        active-color "rgba(50,50,50,1)"
-        inactive-color "rgba(50,50,50,1)"
+        active-color "rgba(0,0,0,1)"
+        inactive-color "rgba(0,0,0,1)"
 
 
         // Color of the border around windows that request your attention.
@@ -285,10 +290,10 @@ layout {
 // These are the default values:
 blur {
     // off
-    passes 4
-    offset 4
+    passes 5
+    offset 3
     noise 0.0
-    saturation 1.1
+    saturation 1
 }
 
 
@@ -348,6 +353,11 @@ place-within-backdrop true
 
 window-rule {
     open-floating false
+}
+
+window-rule {
+match app-id="com.mitchellh.ghostty"
+open-maximized-to-edges true
 }
 
 
@@ -417,7 +427,7 @@ binds {
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+Return hotkey-overlay-title="Open a Terminal: ghostty" { spawn "ghostty"; }
     Mod+A hotkey-overlay-title="Run an Application: walker" { spawn "walker"; }
-    Mod+B hotkey-overlay-title="Open Browser: qutebrowser" { spawn "qutebrowser"; }
+    Mod+B hotkey-overlay-title="Open Browser: qutebrowser" { spawn "firefox"; }
     Mod+D hotkey-overlay-title="Open Browser: dolphin" { spawn "dolphin"; }
     Mod+T hotkey-overlay-title="theme switcher" { spawn-sh "python3 /home/ranger/ranger097_nixos_dotfiles/python/theme_switcher/themes.py" ; }
 

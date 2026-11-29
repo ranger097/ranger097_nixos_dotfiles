@@ -28,16 +28,16 @@ disown -a
 }
 
 apps() {
-sleep 3 &
-update &
-protonvpn-app &
+#sleep 3 &
 ghostty &
+#wifi_switch &
+#seahorse &
+update &
 elephant &
-qutebrowser &
 awww-daemon &
 xwayland-satellite &
 awww-daemon --namespace backdrop &
-DISPLAY=:0 steam &
+#DISPLAY=:0 steam &
 }
 
 

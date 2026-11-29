@@ -111,12 +111,12 @@ alacritty
 python3
 xwayland-satellite
 kdePackages.filelight
-qutebrowser
 xwayland-satellite
 proton-vpn
 qbittorrent
 seahorse
 mpv
+hollywood
 ];
 
 fonts.packages = with pkgs;[
