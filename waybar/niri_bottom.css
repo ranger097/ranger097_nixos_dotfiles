@@ -21,14 +21,14 @@ padding-top: 3px;
 padding-bottom: 3px;
 margin-right: 0px;
 font-family: RobotoMono Nerd Font;
-font-size: 14px;
-font-weight: 400;
+font-size: 15px;
+font-weight: 300;
 transition: all 0.4s ease;
 padding-right: 5px;
 padding-left: 5px;
 color: @color4;
-margin-bottom: 5px;
-margin-top: 5px;
+margin-bottom: 7px;
+margin-top: 7px;
 }
 
 #mpris,
@@ -46,14 +46,14 @@ padding-top: 3px;
 padding-bottom: 3px;
 padding-left: 5px;
 padding-right: 5px;
-margin: 0px 3px 0px 0px;
+margin: 0px 5px 0px 0px;
 font-family: RobotoMono Nerd Font;
-font-size: 14px;
-font-weight: 400;
+font-size: 15px;
+font-weight: 300;
 color: @foreground;
 border-radius: 100px;
-margin-bottom: 5px;
-margin-top: 5px;
+margin-bottom: 7px;
+margin-top: 7px;
 }
 
 #bluetooth {
@@ -94,7 +94,7 @@ background-color: transparent;
 #custom-power,
 #custom-themes,
 #clock {
-text-shadow: -2px 2px 5px rgba(0,0,0,0.2);
+text-shadow: -2px 2px 5px rgba(0,0,0,0.0);
 color: @foreground;
 border-radius: 0px;
 }
@@ -147,5 +147,5 @@ color: @color4;
 }
 
 #custom-button10 {
-margin-right: 3px;
+margin-right: 5px;
 }

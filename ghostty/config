@@ -14,15 +14,15 @@ adjust-cell-height = 10
 font-family = RobotoMono Nerd Font
 font-family-italic = CaskaydiaCove NFM
 font-size = 14
-font-style = Medium
+font-style = Light
 font-style-bold = Bold
 font-style-italic = Light Italic
 font-feature = calt
 
 # WINDOW_SETTINGS
 window-decoration = false
-window-padding-x = 10
-window-padding-y = 10
+window-padding-x = 30
+window-padding-y = 30
 confirm-close-surface = false
 window-step-resize = true
 

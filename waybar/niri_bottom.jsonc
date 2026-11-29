@@ -11,16 +11,16 @@
     "modules-left": [
              ],
     "modules-center": [
-   "custom/button1",
-    "custom/button2",
-    "custom/button3",
-    "custom/button4",
-    "custom/button5",
-    "custom/button6",
-    "custom/button7",
-    "custom/button8",
-    "custom/button9",
-    "custom/button10",
+  // "custom/button1",
+  //  "custom/button2",
+  //  "custom/button3",
+  //  "custom/button4",
+  //  "custom/button5",
+  //  "custom/button6",
+  //  "custom/button7",
+  //  "custom/button8",
+  //  "custom/button9",
+  //  "custom/button10",
 
     "custom/power",
     "network",
@@ -29,7 +29,7 @@
     "memory",
     "pulseaudio", 
     "clock",
-      "battery"
+    "battery"
     
     
     ],
