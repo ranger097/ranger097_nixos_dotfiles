@@ -7,16 +7,16 @@ custom-shader = /home/ranger/ranger097_nixos_dotfiles/shaders/cursor_blaze.glsl
 # custom-shader = /home/ranger/ranger097_nixos_dotfiles/shaders/cineShader-Lava.glsl
 
 custom-shader-animation = true
-background-opacity = 0.5
+background-opacity = 1.0
 adjust-cell-height = 10
 
 # FONT_SETTINGS
-font-family = Maple Mono NF CN
-font-family-italic = Maple Mono NF CN
-font-size = 13
+font-family = RobotoMono Nerd Font
+font-family-italic = CaskaydiaCove NFM
+font-size = 14
+font-style = Medium
 font-style-bold = Bold
-font-style-italic = ExtraLight Italic
-font-style = ExtraLight
+font-style-italic = Light Italic
 font-feature = calt
 
 # WINDOW_SETTINGS

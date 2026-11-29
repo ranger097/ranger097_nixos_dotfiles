@@ -19,18 +19,17 @@ border-radius: 0px;
 #custom-button10 {
 padding-top: 3px;
 padding-bottom: 3px;
-margin: 0px;
-font-family: GeistMono NF;
-font-size: 13px;
+margin-right: 0px;
+font-family: RobotoMono Nerd Font;
+font-size: 14px;
 font-weight: 400;
 transition: all 0.4s ease;
 padding-right: 5px;
 padding-left: 5px;
 color: @color4;
-margin-bottom: 3px;
-margin-top: 4px;
+margin-bottom: 5px;
+margin-top: 5px;
 }
-
 
 #mpris,
 #cpu,
@@ -47,14 +46,14 @@ padding-top: 3px;
 padding-bottom: 3px;
 padding-left: 5px;
 padding-right: 5px;
-margin: 0px 1px 0px 0px;
-font-family: GeistMono NF;
+margin: 0px 3px 0px 0px;
+font-family: RobotoMono Nerd Font;
 font-size: 14px;
-font-weight: 300;
+font-weight: 400;
 color: @foreground;
 border-radius: 100px;
-margin-bottom: 3px;
-margin-top: 4px;
+margin-bottom: 5px;
+margin-top: 5px;
 }
 
 #bluetooth {
@@ -145,4 +144,8 @@ color: @color6;
 
 #battery {
 color: @color4;
+}
+
+#custom-button10 {
+margin-right: 3px;
 }

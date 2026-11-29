@@ -290,7 +290,7 @@ layout {
 // These are the default values:
 blur {
     // off
-    passes 5
+    passes 3
     offset 3
     noise 0.0
     saturation 1
@@ -351,13 +351,10 @@ match namespace="^awww-daemonbackdrop$"
 place-within-backdrop true
 }
 
-window-rule {
-    open-floating false
-}
 
 window-rule {
 match app-id="com.mitchellh.ghostty"
-open-maximized-to-edges true
+opacity 0.6
 }
 
 
@@ -382,7 +379,6 @@ window-rule {
     background-effect {
     blur true
     }
-    opacity 1.0
     draw-border-with-background false
 
 }
@@ -391,11 +387,12 @@ window-rule {
 // Enable blur behind the fuzzel launcher.
 layer-rule {
     match namespace="waybar"
+    
     background-effect {
         blur true
 	xray true
     }
-    opacity 0.5
+    opacity 0.6
     place-within-backdrop true
 }
 

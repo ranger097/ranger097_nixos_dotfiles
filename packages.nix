@@ -130,6 +130,7 @@ nerd-fonts.martian-mono
 nerd-fonts.adwaita-mono
 nerd-fonts.caskaydia-cove
 nerd-fonts.bigblue-terminal
+nerd-fonts.roboto-mono
 ];
 
 fonts.fontconfig = {
@@ -138,7 +139,7 @@ antialias = true;
 hinting.enable = false;
 subpixel.rgba = "rgb";
 defaultFonts.monospace = [
-"Maple Mono NF CN"
+"RobotoMono Nerd Font"
 ];
 };
 
