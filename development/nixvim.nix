@@ -22,22 +22,8 @@ programs.nixvim = {
        relativenumber = false; 
        shiftwidth = 2;   
        termguicolors = true;
-       background = "dark";    
+       #background = "dark";    
     };
-
-  
- colorschemes.catppuccin = {
- enable = true;
- autoLoad = true;
- settings = {
-  #flavour = "frappe";
-    notify = false;
-    nvimtree = true;
-    treesitter = true;
-    transparent_background = true;
-  };
- };
-
 
   plugins.cmp-tabby = {
   enable = true;
@@ -53,8 +39,6 @@ programs.nixvim = {
   enable = true;
   autoLoad = true;
   };
-
-
 
   plugins.conform-nvim = { 
   enable = true; 
