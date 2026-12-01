@@ -21,9 +21,42 @@ programs.nixvim = {
        number = true;         
        relativenumber = false; 
        shiftwidth = 2;   
-       termguicolors = true;
-       #background = "dark";    
+       termguicolors = false;
+       background = "dark";  
+       laststatus = 0;
     };
+
+  plugins.transparent = {
+  enable = true;
+  autoLoad = true;
+    settings.groups = [
+	"Normal"
+	"NormalNC"
+	"Comment"
+	"Constant"
+	"Special"
+	"Identifier"
+	"Statement"
+	"PreProc"
+	"Type"
+	"Underlined"
+	"Todo"
+	"String"
+	"Function"
+	"Conditional"
+	"Repeat"
+	"Operator"
+	"Structure"
+	"LineNr"
+	"NonText"
+	"SignColumn"
+	"CursorLine"
+	"CursorLineNr"
+	"StatusLine"
+	"StatusLineNC"
+	"EndOfBuffer"
+	];
+  };
 
   plugins.cmp-tabby = {
   enable = true;
@@ -36,7 +69,7 @@ programs.nixvim = {
   };
 
   plugins.bufferline = {
-  enable = true;
+  enable = false;
   autoLoad = true;
   };
 
@@ -87,8 +120,7 @@ programs.nixvim = {
           { name = "nvim_lsp"; }
           { name = "path"; }
           { name = "buffer"; }
-       ];
-    
+       ]; 
 };
     
     plugins.lsp.servers = {

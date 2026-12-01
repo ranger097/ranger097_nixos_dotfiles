@@ -11,18 +11,19 @@ background-opacity = 1.0
 adjust-cell-height = 10
 
 # FONT_SETTINGS
-font-family = RobotoMono Nerd Font
-font-family-italic = CaskaydiaCove NFM
+font-family = Maple Mono NF CN
+font-family-italic = Maple Mono NF CN
+font-family-bold = Maple Mono NF CN
 font-size = 14
-font-style = Light
-font-style-bold = Bold
+font-style = Thin
+font-style-bold = Light Italic
 font-style-italic = Light Italic
 font-feature = calt
 
 # WINDOW_SETTINGS
 window-decoration = false
-window-padding-x = 20
-window-padding-y = 20
+window-padding-x = 10
+window-padding-y = 10
 confirm-close-surface = false
 window-step-resize = true
 

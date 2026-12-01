@@ -39,7 +39,6 @@ in
     ".config/ghostty/config".source = ./ghostty/config;
     ".config/niri/config.kdl".source = ./niri/config.kdl;
     ".config/hypr/hyprland.conf".source = ./hypr/hyprland.conf;
-    ".config/qutebrowser/config.py".source = ./qutebrowser/config.py;
   };
 
 programs.freetube = {
