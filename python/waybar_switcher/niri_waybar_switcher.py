@@ -6,8 +6,11 @@ toggle_file = "/home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/togg
 
 #with open(toggle_file, 'r') as f:
 #    x = int(f.readline().strip())
+
+
     
 subprocess.run(["pkill", "waybar"])
+subprocess.run(["python","/home/ranger/ranger097_nixos_dotfiles/python/pywal/rgba.py"])
 subprocess.Popen(["waybar", "-c", 
 "/home/ranger/ranger097_nixos_dotfiles/waybar/niri_bottom.jsonc", "-s", 
 "/home/ranger/ranger097_nixos_dotfiles/waybar/niri_bottom.css"])

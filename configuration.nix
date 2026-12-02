@@ -56,6 +56,7 @@ hardware.nvidia = {
 modesetting.enable = true;
 open = true; 
 nvidiaSettings = true;
+branch = "latest";
 };
 
 # Wayland / Hyprland fixes

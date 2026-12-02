@@ -1,5 +1,5 @@
 import os
-import subprocess
+import subprocess 
 
 dotfiles_dir = "/home/ranger/ranger097_nixos_dotfiles"
 toggle_file = f"{dotfiles_dir}/python/theme_switcher/toggle.txt"

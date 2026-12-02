@@ -1,5 +1,5 @@
 /* ranger097 */
-@import url("/home/ranger/.cache/wal/colors-waybar.css");
+@import url("/home/ranger/ranger097_nixos_dotfiles/waybar/colors-rgba.css");
 
 window#waybar {
 background-color: @color0;
@@ -22,13 +22,14 @@ padding-bottom: 3px;
 margin-right: 0px;
 font-family: Maple Mono NF CN Regular;
 font-size: 15px;
-font-weight: 300;
+font-weight: 400;
 transition: all 0.4s ease;
 padding-right: 5px;
 padding-left: 5px;
 color: @color4;
 margin-bottom: 4px;
 margin-top: 4px;
+background-color: transparent;
 }
 
 #mpris,
@@ -49,11 +50,12 @@ padding-right: 5px;
 margin: 0px 5px 0px 0px;
 font-family: Maple Mono NF CN Regular;
 font-size: 15px;
-font-weight: 300;
+font-weight: 400;
 color: @foreground;
 border-radius: 100px;
 margin-bottom: 4px;
 margin-top: 4px;
+background-color: transparent;
 }
 
 #bluetooth {
@@ -94,7 +96,6 @@ background-color: transparent;
 #custom-power,
 #custom-themes,
 #clock {
-text-shadow: -2px 2px 5px rgba(0,0,0,0.0);
 color: @foreground;
 border-radius: 0px;
 }

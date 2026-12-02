@@ -117,6 +117,7 @@ qbittorrent
 seahorse
 mpv
 hollywood
+discord
 ];
 
 fonts.packages = with pkgs;[

@@ -7,8 +7,9 @@ custom-shader = /home/ranger/ranger097_nixos_dotfiles/shaders/cursor_blaze.glsl
 # custom-shader = /home/ranger/ranger097_nixos_dotfiles/shaders/cineShader-Lava.glsl
 
 custom-shader-animation = true
-background-opacity = 1.0
+background-opacity = 0.80
 adjust-cell-height = 10
+background-opacity-cells = true
 
 # FONT_SETTINGS
 font-family = Maple Mono NF CN

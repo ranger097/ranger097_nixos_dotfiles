@@ -11,6 +11,7 @@ try:
 
     if x == 0:
         subprocess.run(["pkill", "waybar"])
+        subprocess.run(["python","/home/ranger/ranger097_nixos_dotfiles/python/pywal/rgba.py"])
         subprocess.Popen(["waybar", "-c", 
         "/home/ranger/ranger097_nixos_dotfiles/waybar/niri_bottom.jsonc", "-s", 
         "/home/ranger/ranger097_nixos_dotfiles/waybar/niri_bottom.css"
@@ -18,6 +19,7 @@ try:
 
     else:
        subprocess.run(["pkill", "waybar"])
+       subprocess.run(["python","/home/ranger/ranger097_nixos_dotfiles/python/pywal/rgba.py"])
        subprocess.Popen(["waybar", "-c", 
        "/home/ranger/ranger097_nixos_dotfiles/waybar/niri_bottom.jsonc", "-s", 
        "/home/ranger/ranger097_nixos_dotfiles/waybar/niri_bottom.css"
