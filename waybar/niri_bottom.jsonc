@@ -11,165 +11,101 @@
     "modules-left": [
              ],
     "modules-center": [
-  // "custom/button1",
-  //  "custom/button2",
-  //  "custom/button3",
-  //  "custom/button4",
-  //  "custom/button5",
-  //  "custom/button6",
-  //  "custom/button7",
-  //  "custom/button8",
-  //  "custom/button9",
-  //  "custom/button10",
-
     "custom/power",
-    "network",
-    "bluetooth",
-    "cpu",
-    "memory",
-    "pulseaudio", 
-    "clock",
-    "battery"
-    
-    
+    "custom/spacer",
+    "custom/wifi",
+    "custom/spacer",
+    "custom/bluetooth",
+    "custom/spacer",
+    "custom/cpu",
+    "custom/spacer",
+    "custom/ram",
+    "custom/spacer",
+    "custom/volume",
+    "custom/spacer",
+    "custom/clock",
+    "custom/spacer",
+    "custom/battery"
     ],
     "modules-right": [
-     
     ],
-"custom/button1": {
-"format":"[ 一",
-"tooltip": false,
-"on-click":  "niri msg action focus-workspace 1"
-},
 
-"custom/button2": {
-"format":"二",
-"tooltip": false,
-"on-click": "niri msg action focus-workspace 2"
-},
-
-"custom/button3": {
-"format":"三",
-"tooltip": false,
-"on-click": "niri msg action focus-workspace 3"
-},
-
-"custom/button4": {
-"format":"四",
-"tooltip": false,
-"on-click": "niri msg action focus-workspace 4"
-},
-
-"custom/button5": {
-"format":"五",
-"tooltip": false,
-"on-click": "niri msg action focus-workspace 5"
-},
-
-"custom/button6": {
-"format":"六",
-"tooltip": false,
-"on-click": "niri msg action focus-workspace 6"
-},
-
-"custom/button7": {
-"format":"七",
-"tooltip": false,
-"on-click": "niri msg action focus-workspace 7"
-},
-
-"custom/button8": {
-"format":"八",
-"tooltip": false,
-"on-click": "niri msg action focus-workspace 8"
-},
-
-"custom/button9": {
-"format":"九",
-"tooltip": false,
-"on-click": "niri msg action focus-workspace 9"
-},
-
-"custom/button10": {
-"format":"十 ]",
-"tooltip": false,
-"on-click": "niri msg action focus-workspace 10"
-},
-
-    "cpu": {
-        "format": "[   {usage}% CPU ]",
-        "tooltip": false
-    },
-    "memory": {
-        "format": "[   {}% RAM ]"
-    },
-       "clock": {
-        "tooltip": false,
-        "format": "[ 󰥔  {:%I:%M%p} ]"
+    "custom/power": {
+    "tooltip": false,
+    "format": "{}",
+    "exec":"python3 /home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/waybar_buttons.py power status",
+    "on-click":"python3 /home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/waybar_buttons.py power toggle",
+    "return-type": "json",
+    "signal": 1
     },
 
-    "battery": {
-        "tooltip": false,
-        "states": {
-            "warning": 30,
-            "critical": 15
-        },
-        "format": "[ {icon} {capacity}% ]",
-        "format-full": "[ {icon} {capacity}% ]",
-        "format-charging": "[ {icon} {capacity}% ]",
-        "format-plugged": "[ {icon} {capacity}% ]",
-        "format-icons": [ " ", " ", " ", " " ]
+    "custom/wifi": {
+    "tooltip": false,
+    "format": "{}",
+    "return-type": "json",
+    "exec": "python /home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/waybar_buttons.py wifi status",
+    "on-click": "python /home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/waybar_buttons.py wifi toggle",
+    "signal": 2
     },
-"network": {
-"tooltip": false,
-"format":"[ {icon} Wifi ]",
-"interface": "wlp0s20f3",
-"interval": 5,
-"format-wifi": "[ 󰤨  Wifi ]", 
-"format-ethernet": "[ 󰤨  LAN ]",               
-"format-disconnected": "[ 󰤯  Disconnected ]", 
-"on-click": "nm-connection-editor"    
-},
-"bluetooth": {
-	"format": "[  Bluetooth ]",
-	"format-connected": "[  {device_alias} ]",
-	"format-connected-battery": "[  {device_alias} {device_battery_percentage}% ]",
-	// "format-device-preference": [ "device1", "device2" ], // preference list deciding the displayed device
-	"tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
-	"tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
-	"tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
-	"tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%"
-},
-"pulseaudio": {
-	"format": "[ {icon} {volume}% ]",
-	"format-bluetooth": "[  {volume}% ]",
-	"format-muted": "",
-	"format-icons": {
-		"alsa_output.pci-0000_00_1f.3.analog-stereo": "",
-		"alsa_output.pci-0000_00_1f.3.analog-stereo-muted": "",
-		"headphone": "",
-		"hands-free": "",
-		"headset": "",
-		"phone": "",
-		"phone-muted": "",
-		"portable": "",
-		"car": "",
-		"default": [" ", " "]
-	},
-	"scroll-step": 1,
-	"on-click": "pavucontrol"
-},
+     
+    "custom/bluetooth": {
+    "tooltip": false,
+    "format": "{}",
+    "exec":"python3 /home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/waybar_buttons.py blueman status",
+    "on-click":"python3 /home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/waybar_buttons.py blueman toggle",
+    "return-type": "json",
+    "signal": 3
+    },
 
-"custom/power": {
-"tooltip": false,
-"format": "[  Power ]",
-"on-click":"wlogout"
-},
+    "custom/cpu": {
+    "tooltip": false,
+    "format": "{}",
+    "exec":"python3 /home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/waybar_buttons.py cpu status",
+    "on-click":"python3 /home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/waybar_buttons.py cpu toggle",
+    "return-type": "json",
+    "signal": 4
+    },
 
-"custom/themes": {
+    "custom/ram": {
+    "tooltip": false,
+    "format": "{}",
+    "exec":"python3 /home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/waybar_buttons.py ram status",
+    "on-click":"python3 /home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/waybar_buttons.py ram toggle",
+    "return-type": "json",
+    "signal": 5
+    },
+
+
+    "custom/volume": {
+    "tooltip": false,
+    "format": "{}",
+    "exec":"python3 /home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/waybar_buttons.py volume status",
+    "on-click":"python3 /home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/waybar_buttons.py volume toggle",
+    "return-type": "json",
+    "signal": 6
+    },
+
+    "custom/clock": {
+    "tooltip": false,
+    "format": "{}",
+    "exec":"python3 /home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/waybar_buttons.py clock status",
+    "on-click":"python3 /home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/waybar_buttons.py clock toggle",
+    "return-type": "json",
+    "signal": 7
+    },
+
+    "custom/battery": {
+    "tooltip": false,
+    "format": "{}",
+    "exec":"python3 /home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/waybar_buttons.py battery status",
+    "on-click":"python3 /home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/waybar_buttons.py battery toggle",
+    "return-type": "json",
+    "signal": 8
+    },
+
+"custom/spacer": {
 "tooltip": false,
-"format": "[   Themes ]",
-"on-click":"direnv exec /home/ranger/ranger097_nixos_dotfiles/python/theme_switcher python3 /home/ranger/ranger097_nixos_dotfiles/python/theme_switcher/themes.py"
+"format": " "
 },
 
 }

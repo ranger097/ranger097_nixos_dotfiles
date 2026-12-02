@@ -2,151 +2,158 @@
 @import url("/home/ranger/ranger097_nixos_dotfiles/waybar/colors-rgba.css");
 
 window#waybar {
-background-color: @color0;
-border-top: 0px solid black;
-border-radius: 0px;
-}
-
-#custom-button1,
-#custom-button2,
-#custom-button3,
-#custom-button4,
-#custom-button5,
-#custom-button6,
-#custom-button7,
-#custom-button8,
-#custom-button9,
-#custom-button10 {
-padding-top: 3px;
-padding-bottom: 3px;
-margin-right: 0px;
-font-family: Maple Mono NF CN Regular;
-font-size: 15px;
-font-weight: 400;
-transition: all 0.4s ease;
-padding-right: 5px;
-padding-left: 5px;
-color: @color4;
-margin-bottom: 4px;
-margin-top: 4px;
 background-color: transparent;
+border-bottom: 0px solid @color5;
+border-radius: 30px 30px 0px 0px;
 }
 
-#mpris,
-#cpu,
-#memory,
-#battery,
-#clock,
-#pulseaudio,
-#bluetooth,
-#network,
 #custom-power,
-#custom-themes,
-#volume {
-padding-top: 3px;
-padding-bottom: 3px;
-padding-left: 5px;
-padding-right: 5px;
-margin: 0px 5px 0px 0px;
+#custom-wifi,
+#custom-bluetooth,
+#custom-cpu,
+#custom-ram,
+#custom-volume,
+#custom-battery,
+#custom-clock {
+padding-top: 6px;
+padding-bottom: 6px;
+padding-left: 15px;
+padding-right: 15px;
+margin: 0px 0px 0px 0px;
 font-family: Maple Mono NF CN Regular;
 font-size: 15px;
 font-weight: 400;
 color: @foreground;
 border-radius: 100px;
-margin-bottom: 4px;
-margin-top: 4px;
-background-color: transparent;
+margin-bottom: 0px;
+margin-top: 0px;
+min-width: 50px;
 }
 
-#bluetooth {
+#custom-spacer {
+background-color: black;
+padding-right: 1px;
 }
 
-#network {
-}
-
-#custom-power {
-background-color: transparent;
-}
-
-
-#clock {
-background-color: transparent;
-}
-
-
-#custom-button1,
-#custom-button2,
-#custom-button3,
-#custom-button4,
-#custom-button5,
-#custom-button6,
-#custom-button7,
-#custom-button8,
-#custom-button9,
-#custom-button10,
-#mpris,
-#cpu,
-#memory,
-#battery,
-#clock,
-#pulseaudio,
-#volume,
-#bluetooth, 
-#network,
 #custom-power,
-#custom-themes,
-#clock {
+#custom-wifi,
+#custom-bluetooth,
+#custom-cpu,
+#custom-ram,
+#custom-volume,
+#custom-battery,
+#custom-clock {
 color: @foreground;
 border-radius: 0px;
 }
 
-#custom-button1,
-#custom-button2,
-#custom-button3,
-#custom-button4,
-#custom-button5,
-#custom-button6,
-#custom-button7,
-#custom-button8,
-#custom-button9,
-#custom-button10 {
-border-radius: 0px;
-color: @color4;
-}
-
 
 #custom-power {
 color: @color2;
+border-bottom: 2px solid @color2;
+border-radius: 30px 0px 0px 0px;
+padding-left: 30px;
+background-color: @color0;
+text-shadow: 0px 0px 15px @color2;
 }
 
-#network {
+#custom-power.active {
+background: linear-gradient( @color3, @color2); 
+color: @color0;
+border-bottom: 2px solid @color5;
+}
+
+#custom-wifi {
 color: @color5;
+border-bottom: 2px solid @color5;
+text-shadow: 0px 0px 15px @color5;
+background-color: @color0;
 }
 
-#bluetooth {
+#custom-wifi.active {
+background: linear-gradient( @color3, @color2); 
+color: @color0;
+border-bottom: 2px solid @color5;
+}
+
+#custom-bluetooth {
 color: @color6;
+border-bottom: 2px solid @color6;
+text-shadow: 0px 0px 15px @color6;
+background-color: @color0;
 }
 
-#cpu {
+#custom-bluetooth.active {
+background: linear-gradient( @color3, @color2); 
+color: @color0;
+border-bottom: 2px solid @color5;
+}
+
+#custom-cpu {
 color: @color4;
+border-bottom: 2px solid @color4;
+text-shadow: 0px 0px 15px @color4;
+background-color: @color0;
 }
 
-#memory {
+#custom-cpu.active {
+background: linear-gradient( @color3, @color2); 
+color: @color0;
+border-bottom: 2px solid @color5;
+}
+
+#custom-ram {
 color: @color2;
+border-bottom: 2px solid @color2;
+text-shadow: 0px 0px 10px @color2;
+background-color: @color0;
 }
 
-#pulseaudio {
+#custom-ram.active {
+background: linear-gradient( @color3, @color2); 
+color: @color0;
+border-bottom: 2px solid @color5;
+}
+
+#custom-volume {
 color: @color5;
+border-bottom: 2px solid @color5;
+text-shadow: 0px 0px 10px @color5;
+background-color: @color0;
 }
 
-#clock {
+#custom-volume.active {
+background: linear-gradient( @color3, @color2); 
+color: @color0;
+border-bottom: 2px solid @color5;
+}
+
+#custom-clock {
 color: @color6;
+border-bottom: 2px solid @color6;
+text-shadow: 0px 0px 10px @color6;
+background-color: @color0;
 }
 
-#battery {
+#custom-clock.active {
+background: linear-gradient( @color3, @color2); 
+color: @color0;
+border-bottom: 2px solid @color5;
+}
+
+#custom-battery {
 color: @color4;
+border-bottom: 2px solid @color4;
+border-radius: 0px 30px 0px 0px;
+margin-right: 0px;
+padding-right: 30px;
+text-shadow: 0px 0px 10px @color4;
+background-color: @color0;
 }
 
-#custom-button10 {
-margin-right: 5px;
+#custom-battery.active {
+background: linear-gradient( @color3, @color2); 
+color: @color0;
+border-bottom: 2px solid @color5;
 }
+

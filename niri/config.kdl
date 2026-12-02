@@ -331,6 +331,11 @@ match app-id="com.mitchellh.ghostty"
 opacity 1.0
 }
 
+window-rule {
+match app-id="firefox"
+open-maximized false
+}
+
 
 // Example: block out two password managers from screen capture.
 // (This example rule is commented out with a "/-" in front.)
@@ -361,7 +366,7 @@ layer-rule {
     match namespace="waybar"
     opacity 1.0 
     background-effect {
-        blur true
+        blur false
     }
     place-within-backdrop true
 }
