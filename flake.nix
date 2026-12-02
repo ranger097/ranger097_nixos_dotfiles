@@ -14,10 +14,6 @@
        inputs.nixpkgs.follows = "nixpkgs";
     };
 
-
-
-
-
   };
  
   outputs = { self, nixpkgs, nixvim, home-manager, ... }@inputs: {

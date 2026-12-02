@@ -1,4 +1,4 @@
-config-file = /home/ranger/.cache/wal/ghostty.conf
+config-file = /home/ranger/ranger097_nixos_dotfiles/ghostty/ghostty.conf
 
 
 #custom-shader = /home/ranger/ranger097_nixos_dotfiles/shaders/aurora.glsl
@@ -7,7 +7,7 @@ custom-shader = /home/ranger/ranger097_nixos_dotfiles/shaders/cursor_blaze.glsl
 # custom-shader = /home/ranger/ranger097_nixos_dotfiles/shaders/cineShader-Lava.glsl
 
 custom-shader-animation = true
-background-opacity = 0.80
+background-opacity = 1.0
 adjust-cell-height = 10
 background-opacity-cells = true
 
@@ -23,8 +23,8 @@ font-feature = calt
 
 # WINDOW_SETTINGS
 window-decoration = false
-window-padding-x = 10
-window-padding-y = 10
+window-padding-x = 15
+window-padding-y = 15
 confirm-close-surface = false
 window-step-resize = true
 

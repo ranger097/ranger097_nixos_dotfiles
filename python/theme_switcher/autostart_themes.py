@@ -12,6 +12,7 @@ with open(toggle_file, 'r') as f:
 
 cat_string_file = f"{wallpaper_directory}/{wallpaper_list[x]}"
 #subprocess.run(["wal", "-i", cat_string_file])
+subprocess.run(["python","/home/ranger/ranger097_nixos_dotfiles/python/pywal/kdl.py"])
 subprocess.run([
 "awww", "img", cat_string_file,
 "--transition-type", "grow",

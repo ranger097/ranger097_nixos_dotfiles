@@ -68,8 +68,8 @@ programs.nixvim = {
   autoLoad = true;
   };
 
-  plugins.bufferline = {
-  enable = false;
+  plugins.mini-tabline = {
+  enable = true;
   autoLoad = true;
   };
 
