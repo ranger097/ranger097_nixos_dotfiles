@@ -53,25 +53,25 @@ border-bottom: 2px solid @color2;
 border-radius: 30px 0px 0px 0px;
 padding-left: 30px;
 background-color: @color0;
-text-shadow: 0px 0px 15px @color2;
 }
 
 #custom-power.active {
-background: linear-gradient( @color3, @color2); 
-color: @color0;
-border-bottom: 2px solid @color5;
+background: linear-gradient(@color0, #202020); 
+text-shadow: 0px 10px 10px @color2;
+color: @color2;
+border-bottom: 2px solid @color2;
 }
 
 #custom-wifi {
 color: @color5;
 border-bottom: 2px solid @color5;
-text-shadow: 0px 0px 15px @color5;
 background-color: @color0;
 }
 
 #custom-wifi.active {
-background: linear-gradient( @color3, @color2); 
-color: @color0;
+background: linear-gradient(@color0, #202020); 
+text-shadow: 0px 10px 10px @color5;
+color: @color5;
 border-bottom: 2px solid @color5;
 }
 
@@ -83,61 +83,62 @@ background-color: @color0;
 }
 
 #custom-bluetooth.active {
-background: linear-gradient( @color3, @color2); 
-color: @color0;
-border-bottom: 2px solid @color5;
+background: linear-gradient(@color0, #202020); 
+text-shadow: 0px 10px 10px @color6;
+color: @color6;
+border-bottom: 2px solid @color6;
 }
 
 #custom-cpu {
 color: @color4;
 border-bottom: 2px solid @color4;
-text-shadow: 0px 0px 15px @color4;
 background-color: @color0;
 }
 
 #custom-cpu.active {
-background: linear-gradient( @color3, @color2); 
-color: @color0;
-border-bottom: 2px solid @color5;
+background: linear-gradient(@color0, #202020); 
+text-shadow: 0px 10px 10px @color4;
+color: @color4;
+border-bottom: 2px solid @color4;
 }
 
 #custom-ram {
 color: @color2;
 border-bottom: 2px solid @color2;
-text-shadow: 0px 0px 10px @color2;
 background-color: @color0;
 }
 
 #custom-ram.active {
-background: linear-gradient( @color3, @color2); 
-color: @color0;
-border-bottom: 2px solid @color5;
+background: linear-gradient(@color0, #202020); 
+text-shadow: 0px 10px 10px @color2;
+color: @color2;
+border-bottom: 2px solid @color2;
 }
 
 #custom-volume {
 color: @color5;
 border-bottom: 2px solid @color5;
-text-shadow: 0px 0px 10px @color5;
 background-color: @color0;
 }
 
 #custom-volume.active {
-background: linear-gradient( @color3, @color2); 
-color: @color0;
+background: linear-gradient(@color0, #202020); 
+text-shadow: 0px 10px 10px @color5;
+color: @color5;
 border-bottom: 2px solid @color5;
 }
 
 #custom-clock {
 color: @color6;
 border-bottom: 2px solid @color6;
-text-shadow: 0px 0px 10px @color6;
 background-color: @color0;
 }
 
 #custom-clock.active {
-background: linear-gradient( @color3, @color2); 
-color: @color0;
-border-bottom: 2px solid @color5;
+background: linear-gradient(@color0, #202020); 
+text-shadow: 0px 10px 10px @color6;
+color: @color6;
+border-bottom: 2px solid @color6;
 }
 
 #custom-battery {
@@ -146,13 +147,15 @@ border-bottom: 2px solid @color4;
 border-radius: 0px 30px 0px 0px;
 margin-right: 0px;
 padding-right: 30px;
-text-shadow: 0px 0px 10px @color4;
 background-color: @color0;
 }
 
 #custom-battery.active {
-background: linear-gradient( @color3, @color2); 
-color: @color0;
-border-bottom: 2px solid @color5;
+background: linear-gradient(@color0, #202020); 
+text-shadow: 0px 10px 10px @color4;
+color: @color4;
+border-bottom: 2px solid @color4;
 }
+
+
 

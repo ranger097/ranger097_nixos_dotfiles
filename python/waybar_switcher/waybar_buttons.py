@@ -25,13 +25,17 @@ def save_json(path, data):
 state = load_json(button_state_file)
 pids = load_json(process_id_file)
 
-wifi = subprocess.run(["nmcli"],capture_output=True, text=True)
-wifi_is_connected = wifi.returncode
-wifi_button_text = ""
-if wifi_is_connected == 0:
-    wifi_button_text = "󰤨  Connected"
-else:
-    wifi_button_text = "󰤯  Disconnected"
+def get_wifi():
+    wifi_arr = []
+    wifi = subprocess.run(["nmcli"],capture_output=True, text=True).stdout
+    for line in wifi.split("\n"):
+        wifi_arr.append(line)
+    for line in wifi_arr:
+        if "wlp0s20f3: connected to" in line:
+            return "󰤨  Connected"
+    return "󰤯  Disconnected"
+
+wifi_button_text = get_wifi()
 
 def get_time():
     return time.strftime("%I:%M:%S %p")

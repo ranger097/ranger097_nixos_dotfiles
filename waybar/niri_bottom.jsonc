@@ -36,7 +36,8 @@
     "exec":"python3 /home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/waybar_buttons.py power status",
     "on-click":"python3 /home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/waybar_buttons.py power toggle",
     "return-type": "json",
-    "signal": 1
+    "signal": 1,
+    "interval": 1
     },
 
     "custom/wifi": {
@@ -45,7 +46,8 @@
     "return-type": "json",
     "exec": "python /home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/waybar_buttons.py wifi status",
     "on-click": "python /home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/waybar_buttons.py wifi toggle",
-    "signal": 2
+    "signal": 2,
+    "interval": 1
     },
      
     "custom/bluetooth": {
@@ -105,7 +107,8 @@
     "exec":"python3 /home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/waybar_buttons.py battery status",
     "on-click":"python3 /home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/waybar_buttons.py battery toggle",
     "return-type": "json",
-    "signal": 8
+    "signal": 8,
+    "interval": 1
     },
 
 "custom/spacer": {
