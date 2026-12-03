@@ -47,7 +47,6 @@ color: @foreground;
 border-radius: 0px;
 }
 
-
 #custom-power {
 color: @color2;
 border-bottom: 2px solid @color2;

@@ -3,8 +3,46 @@ import json
 import sys
 import os
 import subprocess
+import time
 
 button_state_file = "/home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/button_state.json"
+
+wifi = subprocess.run(["nmcli"],capture_output=True, text=True)
+wifi_is_connected = wifi.returncode
+wifi_button_text = ""
+if wifi_is_connected == 0:
+    wifi_button_text = "󰤨  connected"
+else:
+    wifi_button_text = "󰤯  disconnected"
+
+def get_time():
+    return time.strftime("%I:%M:%S %p")
+
+time_button_text = get_time()
+
+if os.path.exists("/sys/class/power_supply/BAT0"):
+    battery_file = "/sys/class/power_supply/BAT0/capacity"
+    with open(battery_file, "r") as f:
+        battery_capacity = f.read().strip()
+
+def get_volume():
+    return subprocess.run(["wpctl", "get-volume", "@DEFAULT_AUDIO_SINK@"],capture_output=True, text=True)
+
+volume_button_text = float(get_volume().stdout.strip().replace("Volume: ","").replace("\n","")) * 100
+
+def get_ram():
+    ram_file = "/proc/meminfo"
+    mem_arr = []
+    new_arr = []
+    with open( ram_file, "r" ) as f:
+        for line in f:
+            mem_arr.append(line)
+        memory_total = mem_arr[0].replace("MemTotal:", "").replace("kB", "")
+        memory_free = mem_arr[1].replace("MemFree:", "").replace("kB", "")
+        used_memory = int(memory_total.strip()) - int(memory_free.strip())
+        pct = (used_memory / int(memory_total.strip())) * 100
+    return f"{pct:.2f}"
+ram = get_ram() 
 
 buttons = {
     "power" : {
@@ -14,8 +52,8 @@ buttons = {
      },
     "wifi" : {
         "signal" : 2,
-        "inactive" : { "text": "wifi", "class" : "inactive"},
-        "active" : { "text": "wifi", "class" : "active"}
+        "inactive" : { "text": f"{wifi_button_text}", "class" : "inactive"},
+        "active" : { "text": f"{wifi_button_text}", "class" : "active"}
     },
     "blueman" : {
         "signal" : 3,
@@ -29,23 +67,23 @@ buttons = {
     },
     "ram" : {
         "signal" : 5,
-        "inactive" : { "text": "ram", "class" : "inactive"},
-        "active" : { "text": "ram", "class" : "active"}
+        "inactive" : { "text": f"󰍛 {ram}%", "class" : "inactive"},
+        "active" : { "text": f"󰍛 {ram}%", "class" : "active"}
     },
     "volume" : {
         "signal" : 6,
-        "inactive" : { "text": "volume", "class" : "inactive"},
-        "active" : { "text": "volume", "class" : "active"}
+        "inactive" : { "text": f"  {volume_button_text:g}%", "class" : "inactive"},
+        "active" : { "text": f"  {volume_button_text:g}%", "class" : "active"}
     },
     "clock" : {
         "signal" : 7,
-        "inactive" : { "text": "clock", "class" : "inactive"},
-        "active" : { "text": "clock", "class" : "active"}
+        "inactive" : { "text": f" {time_button_text}", "class" : "inactive"},
+        "active" : { "text": f" {time_button_text}", "class" : "active"}
     },
     "battery" : {
         "signal" : 8,
-        "inactive" : { "text": "battery", "class" : "inactive"},
-        "active" : { "text": "battery", "class" : "active"}
+        "inactive" : { "text": f"󱊣 {battery_capacity}%", "class" : "inactive"},
+        "active" : { "text": f"󱊣 {battery_capacity}%", "class" : "active"}
     }
 }
 

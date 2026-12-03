@@ -17,8 +17,8 @@ font-family-italic = Maple Mono NF CN
 font-family-bold = Maple Mono NF CN
 font-size = 14
 font-style = Thin
-font-style-bold = Light Italic
-font-style-italic = Light Italic
+font-style-bold = Bold Italic
+font-style-italic = Bold Italic
 font-feature = calt
 
 # WINDOW_SETTINGS

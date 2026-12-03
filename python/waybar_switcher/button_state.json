@@ -1,1 +1,1 @@
-{"wifi": "active", "power": "active", "blueman": "active", "ram": "active", "cpu": "active", "volume": "active", "clock": "active", "battery": "active"}
+{"wifi": "inactive", "power": "inactive", "blueman": "inactive", "ram": "inactive", "cpu": "inactive", "volume": "inactive", "clock": "inactive", "battery": "inactive"}

@@ -72,7 +72,8 @@
     "exec":"python3 /home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/waybar_buttons.py ram status",
     "on-click":"python3 /home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/waybar_buttons.py ram toggle",
     "return-type": "json",
-    "signal": 5
+    "signal": 5,
+    "interval": 1
     },
 
 
@@ -82,7 +83,8 @@
     "exec":"python3 /home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/waybar_buttons.py volume status",
     "on-click":"python3 /home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/waybar_buttons.py volume toggle",
     "return-type": "json",
-    "signal": 6
+    "signal": 6,
+    "interval": 1
     },
 
     "custom/clock": {
@@ -91,7 +93,8 @@
     "exec":"python3 /home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/waybar_buttons.py clock status",
     "on-click":"python3 /home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/waybar_buttons.py clock toggle",
     "return-type": "json",
-    "signal": 7
+    "signal": 7,
+    "interval": 1
     },
 
     "custom/battery": {
