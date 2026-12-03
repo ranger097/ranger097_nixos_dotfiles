@@ -5,8 +5,25 @@ import os
 import subprocess
 import time
 import psutil
+import shlex
+import signal
 
 button_state_file = "/home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/button_state.json"
+process_id_file = "/tmp/waybar_button_pids.json"
+
+def load_json(path):
+    if os.path.exists(path):
+        with open(path, "r") as f:
+            return json.load(f)
+    return {}
+
+def save_json(path, data):
+    with open(path, "w") as f:
+        json.dump(data, f)
+
+
+state = load_json(button_state_file)
+pids = load_json(process_id_file)
 
 wifi = subprocess.run(["nmcli"],capture_output=True, text=True)
 wifi_is_connected = wifi.returncode
@@ -61,31 +78,31 @@ def get_bluetooth():
             blue_arr.append(line)
 
         if blue_arr[9].replace("Connected: ", "").strip() == "yes":
-            return blue_arr[1].replace("Name: ", "").strip()
+            return f"󰂱 {blue_arr[1].replace("Name: ", "").strip()}"
     else:
-        return "disconnected"
+        return "󰂲 disconnected"
 
 bluetooth_button_text = get_bluetooth()
 
 buttons = {
     "power" : {
         "signal" : 1,
-        "inactive" : { "text": "⏻  Shutdown", "class" : "inactive"},
-        "active" : { "text": "⏻  Shutdown", "class" : "active"}
+        "inactive" : { "text": "⏻  Shutdown", "class" : "inactive", "script" : "wlogout"},
+        "active" : { "text": "⏻  Shutdown", "class" : "active"},
      },
     "wifi" : {
         "signal" : 2,
-        "inactive" : { "text": f"{wifi_button_text}", "class" : "inactive"},
+        "inactive" : { "text": f"{wifi_button_text}", "class" : "inactive", "script" : "nm-connection-editor"},
         "active" : { "text": f"{wifi_button_text}", "class" : "active"}
     },
     "blueman" : {
         "signal" : 3,
-        "inactive" : { "text": f"{bluetooth_button_text}", "class" : "inactive"},
+        "inactive" : { "text": f"{bluetooth_button_text}", "class" : "inactive", "script": "blueman-manager"},
         "active" : { "text": f"{bluetooth_button_text}", "class" : "active"}
     },
     "cpu" : {
         "signal" : 4,
-        "inactive" : { "text": f"  CPU {cpu}%", "class" : "inactive"},
+        "inactive" : { "text": f"  CPU {cpu}%", "class" : "inactive", "script": "ghostty -e htop"},
         "active" : { "text": f"  CPU {cpu}%", "class" : "active"}
     },
     "ram" : {
@@ -131,6 +148,25 @@ if action == "toggle":
     
     sig = buttons[button_name]["signal"]
     subprocess.run(["pkill", f"-RTMIN+{sig}", "waybar"], check=False)
+
+    scripts = buttons[button_name]["inactive"]["script"]
+    if current_state == "inactive":
+        proc = subprocess.Popen(shlex.split(scripts),
+                start_new_session=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,)
+        pids[button_name] = proc.pid
+        save_json(process_id_file, pids)
+    else:
+        subprocess.run([], shell=True)
+        pid = pids.pop(button_name, None)
+        save_json(process_id_file, pids)
+        if pid:
+            try:
+                os.killpg(os.getpgid(pid), signal.SIGTERM)
+            except ProcessLookupError:
+                    pass
+        
 else:
     print(json.dumps(buttons[button_name][current_state]), flush=True)
 
