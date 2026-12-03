@@ -58,6 +58,37 @@ programs.freetube = {
 programs.ghostty.enable = true;
 programs.ghostty.settings = {};
 
+programs.firefox = {
+enable = true;
+profiles.ranger = {
+extensions.packages = with pkgs.nur.repos.rycee.firefox-addons; [
+        ublock-origin
+        bitwarden
+        multi-account-containers
+      ];
+
+userChrome = "";
+userContent = "";
+extensions.force = true;
+bookmarks = {};
+bookmarks.force = true;
+};
+};
+
+programs.discord = {
+enable = true;
+configName = "discordcanary";
+};
+
+programs.rofi = {
+enable = true;
+plugins = with pkgs; [
+rofi-calc
+rofi-file-browser
+rofi-games
+];
+};
+
 wayland.windowManager.hyprland = {
 enable = false;
 configType = "hyprlang";

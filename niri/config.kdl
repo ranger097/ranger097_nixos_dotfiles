@@ -398,7 +398,7 @@ binds {
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+Return hotkey-overlay-title="Open a Terminal: ghostty" { spawn "ghostty"; }
-    Mod+A hotkey-overlay-title="Run an Application: walker" { spawn "walker"; }
+    Mod+A hotkey-overlay-title="Run an Application: rofi" { spawn-sh "rofi -show drun"; }
     Mod+B hotkey-overlay-title="Open Browser: qutebrowser" { spawn "firefox"; }
     Mod+D hotkey-overlay-title="Open Browser: dolphin" { spawn "dolphin"; }
     Mod+T hotkey-overlay-title="theme switcher" { spawn-sh "python3 /home/ranger/ranger097_nixos_dotfiles/python/theme_switcher/themes.py" ; }

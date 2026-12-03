@@ -19,7 +19,6 @@ kdePackages.dolphin
 kdePackages.kdenlive
 kdePackages.qtstyleplugin-kvantum
 waybar
-walker
 networkmanager
 networkmanagerapplet
 home-manager
@@ -28,7 +27,6 @@ libsForQt5.qtstyleplugin-kvantum
 kdePackages.kio-extras
 kdePackages.qt6ct
 brightnessctl
-vesktop
 libreoffice-fresh
 wlogout
 playerctl
@@ -116,7 +114,6 @@ qbittorrent
 seahorse
 mpv
 hollywood
-discord
 (python3.withPackages (ps: [ ps.psutil ]))
 ];
 
@@ -140,9 +137,10 @@ antialias = true;
 hinting.enable = false;
 subpixel.rgba = "rgb";
 defaultFonts.monospace = [
-"RobotoMono Nerd Font"
+"Maple Mono NF CN Regular"
 ];
 };
+
 
 hardware.bluetooth.enable = true;
 hardware.bluetooth.powerOnBoot = true;

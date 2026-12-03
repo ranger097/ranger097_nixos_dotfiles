@@ -14,16 +14,23 @@
        inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nur = {
+      url = "github:nix-community/NUR";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
   };
  
-  outputs = { self, nixpkgs, nixvim, home-manager, ... }@inputs: {
+  outputs = { self, nixpkgs, nixvim, home-manager, nur, ... }@inputs: {
 
 
   nixosConfigurations = {
      deoxy = nixpkgs.lib.nixosSystem {
      specialArgs = { inherit inputs nixvim; };
      modules = [
-     { nixpkgs.hostPlatform = "x86_64-linux"; }
+     { nixpkgs.hostPlatform = "x86_64-linux"; 
+       nixpkgs.overlays = [ nur.overlays.default ];
+     }
       ./hosts/deoxy/hardware-configuration.nix
       ./configuration.nix
         home-manager.nixosModules.home-manager
@@ -50,11 +57,13 @@
    jirachi = nixpkgs.lib.nixosSystem {
       specialArgs = { inherit inputs nixvim; };
       modules = [
-       { nixpkgs.hostPlatform = "x86_64-linux"; }
+       { nixpkgs.hostPlatform = "x86_64-linux";
+         nixpkgs.overlays = [ nur.overlays.default ];
+       }
        ./hosts/jirachi/hardware-configuration.nix
        ./configuration.nix
          home-manager.nixosModules.home-manager
-	 nixvim.nixosModules.nixvim  
+	 nixvim.nixosModules.nixvim
 
    ({ pkgs, lib, ... }: {
       networking.hostName = "jirachi";
