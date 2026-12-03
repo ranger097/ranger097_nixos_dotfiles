@@ -54,7 +54,8 @@
     "exec":"python3 /home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/waybar_buttons.py blueman status",
     "on-click":"python3 /home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/waybar_buttons.py blueman toggle",
     "return-type": "json",
-    "signal": 3
+    "signal": 3,
+    "interval": 1
     },
 
     "custom/cpu": {
@@ -63,7 +64,8 @@
     "exec":"python3 /home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/waybar_buttons.py cpu status",
     "on-click":"python3 /home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/waybar_buttons.py cpu toggle",
     "return-type": "json",
-    "signal": 4
+    "signal": 4,
+    "interval": 1
     },
 
     "custom/ram": {

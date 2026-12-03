@@ -108,7 +108,6 @@ dart
 electron
 fuzzel
 alacritty
-python3
 xwayland-satellite
 kdePackages.filelight
 xwayland-satellite
@@ -118,6 +117,7 @@ seahorse
 mpv
 hollywood
 discord
+(python3.withPackages (ps: [ ps.psutil ]))
 ];
 
 fonts.packages = with pkgs;[

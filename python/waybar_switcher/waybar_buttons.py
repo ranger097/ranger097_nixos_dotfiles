@@ -4,6 +4,7 @@ import sys
 import os
 import subprocess
 import time
+import psutil
 
 button_state_file = "/home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/button_state.json"
 
@@ -20,10 +21,12 @@ def get_time():
 
 time_button_text = get_time()
 
-if os.path.exists("/sys/class/power_supply/BAT0"):
-    battery_file = "/sys/class/power_supply/BAT0/capacity"
-    with open(battery_file, "r") as f:
-        battery_capacity = f.read().strip()
+def get_battery():
+    if os.path.exists("/sys/class/power_supply/BAT0"):
+        battery_file = "/sys/class/power_supply/BAT0/capacity"
+        with open(battery_file, "r") as f:
+            return f.read().strip()
+battery_capacity = get_battery()
 
 def get_volume():
     return subprocess.run(["wpctl", "get-volume", "@DEFAULT_AUDIO_SINK@"],capture_output=True, text=True)
@@ -42,13 +45,33 @@ def get_ram():
         used_memory = int(memory_total.strip()) - int(memory_free.strip())
         pct = (used_memory / int(memory_total.strip())) * 100
     return f"{pct:.2f}"
-ram = get_ram() 
+ram = get_ram()
+
+
+def get_cpu():
+    return psutil.cpu_percent(interval=1)
+
+cpu = get_cpu()
+
+def get_bluetooth():
+    blue_arr = []
+    if subprocess.run(["bluetoothctl", "info"], capture_output=True, text=True).returncode == 0:
+        bluetooth = subprocess.run(["bluetoothctl", "info"], capture_output=True, text=True)
+        for line in bluetooth.stdout.splitlines():
+            blue_arr.append(line)
+
+        if blue_arr[9].replace("Connected: ", "").strip() == "yes":
+            return blue_arr[1].replace("Name: ", "").strip()
+    else:
+        return "disconnected"
+
+bluetooth_button_text = get_bluetooth()
 
 buttons = {
     "power" : {
         "signal" : 1,
-        "inactive" : { "text": "power", "class" : "inactive"},
-        "active" : { "text": "power", "class" : "active"}
+        "inactive" : { "text": "⏻  Shutdown", "class" : "inactive"},
+        "active" : { "text": "⏻  Shutdown", "class" : "active"}
      },
     "wifi" : {
         "signal" : 2,
@@ -57,18 +80,18 @@ buttons = {
     },
     "blueman" : {
         "signal" : 3,
-        "inactive" : { "text": "bluetooth", "class" : "inactive"},
-        "active" : { "text": "bluetooth", "class" : "active"}
+        "inactive" : { "text": f"{bluetooth_button_text}", "class" : "inactive"},
+        "active" : { "text": f"{bluetooth_button_text}", "class" : "active"}
     },
     "cpu" : {
         "signal" : 4,
-        "inactive" : { "text": "cpu", "class" : "inactive"},
-        "active" : { "text": "cpu", "class" : "active"}
+        "inactive" : { "text": f"  CPU {cpu}%", "class" : "inactive"},
+        "active" : { "text": f"  CPU {cpu}%", "class" : "active"}
     },
     "ram" : {
         "signal" : 5,
-        "inactive" : { "text": f"󰍛 {ram}%", "class" : "inactive"},
-        "active" : { "text": f"󰍛 {ram}%", "class" : "active"}
+        "inactive" : { "text": f"  RAM {ram}%", "class" : "inactive"},
+        "active" : { "text": f"  RAM {ram}%", "class" : "active"}
     },
     "volume" : {
         "signal" : 6,
