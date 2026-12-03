@@ -29,9 +29,9 @@ wifi = subprocess.run(["nmcli"],capture_output=True, text=True)
 wifi_is_connected = wifi.returncode
 wifi_button_text = ""
 if wifi_is_connected == 0:
-    wifi_button_text = "󰤨  connected"
+    wifi_button_text = "󰤨  Connected"
 else:
-    wifi_button_text = "󰤯  disconnected"
+    wifi_button_text = "󰤯  Disconnected"
 
 def get_time():
     return time.strftime("%I:%M:%S %p")
@@ -80,7 +80,7 @@ def get_bluetooth():
         if blue_arr[9].replace("Connected: ", "").strip() == "yes":
             return f"󰂱 {blue_arr[1].replace("Name: ", "").strip()}"
     else:
-        return "󰂲 disconnected"
+        return "󰂲 Disconnected"
 
 bluetooth_button_text = get_bluetooth()
 
@@ -107,17 +107,17 @@ buttons = {
     },
     "ram" : {
         "signal" : 5,
-        "inactive" : { "text": f"  RAM {ram}%", "class" : "inactive"},
+        "inactive" : { "text": f"  RAM {ram}%", "class" : "inactive", "script": "ghostty -e btop"},
         "active" : { "text": f"  RAM {ram}%", "class" : "active"}
     },
     "volume" : {
         "signal" : 6,
-        "inactive" : { "text": f"  {volume_button_text:g}%", "class" : "inactive"},
+        "inactive" : { "text": f"  {volume_button_text:g}%", "class" : "inactive", "script": "pavucontrol"},
         "active" : { "text": f"  {volume_button_text:g}%", "class" : "active"}
     },
     "clock" : {
         "signal" : 7,
-        "inactive" : { "text": f" {time_button_text}", "class" : "inactive"},
+        "inactive" : { "text": f" {time_button_text}", "class" : "inactive", "script": "ghostty -e peaclock"},
         "active" : { "text": f" {time_button_text}", "class" : "active"}
     },
     "battery" : {
