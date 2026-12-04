@@ -61,13 +61,139 @@ programs.ghostty.settings = {};
 programs.firefox = {
 enable = true;
 profiles.ranger = {
+
+settings = {
+      "browser.startup.homepage" = "https://ranger097.github.io/bookmarks/";
+      "layout.css.prefers-color-scheme.content-override" = 0;
+      "extensions.activeThemeID" = "firefox-compact-dark@mozilla.org";
+    };
+
 extensions.packages = with pkgs.nur.repos.rycee.firefox-addons; [
         ublock-origin
         bitwarden
         multi-account-containers
       ];
 
-userChrome = "";
+userChrome = "
+* {
+color: #b3b3b3 !important;
+opacity: 1 !important;
+outline: none !important;
+}
+
+.tab-content {
+  color: grey;
+  position: relative;
+  padding: 0 var(--tab-padding-inline);
+  background-color: black;
+}
+
+.tabbrowser-tab {
+  --tab-label-mask-size: 1em;
+  appearance: none;
+  background-color: black;
+  color: inherit;
+  color-scheme: unset;
+  border-radius: 0;
+  border-width: 0;
+  margin: 0;
+  padding: 0 var(--tab-margin-overflow-clip);
+  align-items: stretch;
+  justify-content: flex-start;
+  overflow: clip;
+  overflow-clip-margin: var(--tab-margin-overflow-clip);
+}
+
+#tabs-newtab-button, #vertical-tabs-newtab-button, #TabsToolbar #new-tab-button {
+  list-style-image: url(chrome://global/skin/icons/plus.svg);
+  background-color: black;
+}
+
+#TabsToolbar, #nav-bar {
+  --toolbar-edge-padding: 4px;
+  background-color: black;
+}
+
+slot {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: inherit;
+  background-color: black !important;
+}
+
+toolbarspring {
+  flex: 1;
+  min-width: 28px;
+  max-width: 112px;
+  background-color: black !important;
+}
+
+#alltabs-button {
+  background-color: black !important;
+}
+
+.titlebar-close {
+  --titlebar-button-position: env(-moz-gtk-csd-close-button-position);
+  background-color: black !important;
+}
+
+#nav-bar-customization-target {
+  min-width: 0;
+  background-color: black !important;
+}
+
+#PanelUI-menu-button {
+  background-color: black !important;
+}
+
+.browser-titlebar {
+  :root[customtitlebar] & {
+    &:-moz-window-inactive {
+      opacity: 1.0;
+      background-color: black !important;
+    }
+  }
+}
+
+.buttons-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  justify-content: space-between;
+  min-height: calc(var(--button-min-height) + (var(--space-small) * 2));
+  overflow: clip;
+  overflow-clip-margin: var(--focus-ring-clip-margin);
+  background-color: black !important;
+}
+
+  #browser {
+    background-color: var(--toolbar-background-color);
+    color: var(--toolbar-text-color);
+    border: 6px solid black !important;
+  }
+
+.browserSidebarContainer {
+  position: absolute;
+  inset: 0;
+  anchor-scope: --browser-with-dialog;
+  background-color: black !important;
+}
+
+.urlbar-input-container {
+  #urlbar > & {
+    column-gap: var(--urlbar-component-gap);
+    background-color: black !important;
+  }
+}
+
+.urlbar, .urlbar-input-container, .urlbarView {
+  position: relative;
+  background-color: black !important;
+}
+
+
+
+";
 userContent = "";
 extensions.force = true;
 bookmarks = {};
