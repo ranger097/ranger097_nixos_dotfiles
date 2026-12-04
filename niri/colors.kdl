@@ -2,7 +2,7 @@ layout {
   border { 
   on 
   width 2 
-     active-gradient from="rgb(153,175,194)" to="rgb(159,163,170)" angle=45 relative-to="workspace-view" 
-     inactive-gradient from="rgb(153,175,194)" to="rgb(159,163,170)" angle=45 relative-to="workspace-view" in="srgb-linear" 
+     active-gradient from="rgb(61,140,135)" to="rgb(246,185,106)" angle=45 relative-to="workspace-view" 
+     inactive-gradient from="rgb(61,140,135)" to="rgb(246,185,106)" angle=45 relative-to="workspace-view" in="srgb-linear" 
       } 
 } 

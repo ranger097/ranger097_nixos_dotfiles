@@ -336,6 +336,21 @@ match app-id="firefox"
 open-maximized false
 }
 
+layer-rule {
+    match namespace="^rofi$"
+
+    shadow {
+        on
+        softness 15
+        spread 0.6
+        offset x=-3 y=3
+        color "rgba(0,0,0,0.5)"
+    }
+
+    geometry-corner-radius 10
+}
+
+
 
 // Example: block out two password managers from screen capture.
 // (This example rule is commented out with a "/-" in front.)
