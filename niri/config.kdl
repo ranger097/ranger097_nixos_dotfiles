@@ -340,7 +340,7 @@ layer-rule {
     match namespace="^rofi$"
 
     shadow {
-        on
+        off
         softness 15
         spread 0.6
         offset x=-3 y=3
@@ -413,7 +413,7 @@ binds {
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+Return hotkey-overlay-title="Open a Terminal: ghostty" { spawn "ghostty"; }
-    Mod+A hotkey-overlay-title="Run an Application: rofi" { spawn-sh "rofi -show drun"; }
+    Mod+A hotkey-overlay-title="Run an Application: rofi" { spawn-sh "python3 /home/ranger/ranger097_nixos_dotfiles/python/rofi_toggle/toggle.py"; }
     Mod+B hotkey-overlay-title="Open Browser: qutebrowser" { spawn "firefox"; }
     Mod+D hotkey-overlay-title="Open Browser: dolphin" { spawn "dolphin"; }
     Mod+T hotkey-overlay-title="theme switcher" { spawn-sh "python3 /home/ranger/ranger097_nixos_dotfiles/python/theme_switcher/themes.py" ; }
