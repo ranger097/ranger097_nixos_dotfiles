@@ -334,6 +334,8 @@ opacity 1.0
 window-rule {
 match app-id="firefox"
 open-maximized false
+open-maximized-to-edges false
+open-fullscreen false
 }
 
 layer-rule {
@@ -370,6 +372,8 @@ window-rule {
     geometry-corner-radius 5
     clip-to-geometry true
     open-maximized false
+    open-maximized-to-edges false
+    open-fullscreen false
     background-effect {
     blur true
     }
@@ -386,15 +390,6 @@ layer-rule {
     place-within-backdrop true
 }
 
-layer-rule {
-    match namespace="^walker$"
-    background-effect {
-        blur true
-	xray true
-    }
-    opacity 0.5
-    place-within-backdrop false
-}
 
 binds {
     // Keys consist of modifiers separated by + signs, followed by an XKB key name

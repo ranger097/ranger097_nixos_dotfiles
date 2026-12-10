@@ -1,11 +1,11 @@
-arguments=--init-script /home/ranger/.eclipse/827834468_linux_gtk_x86_64/configuration/org.eclipse.osgi/58/0/.cp/gradle/init/init.gradle
+arguments=--init-script /home/ranger/.eclipse/938968297_linux_gtk_x86_64/configuration/org.eclipse.osgi/57/0/.cp/gradle/init/init.gradle
 auto.sync=false
 build.scans.enabled=false
 connection.gradle.distribution=GRADLE_DISTRIBUTION(WRAPPER)
 connection.project.dir=
 eclipse.preferences.version=1
 gradle.user.home=
-java.home=/nix/store/c3pl7bqrx3d2rc3dh98z6yaj0mv1p52g-openjdk-21.0.10+7/lib/openjdk
+java.home=/nix/store/pv5q8d4zqj2r3h42w03fkm4x1zma2rja-openjdk-25.0.5.1+2/lib/openjdk
 jvm.arguments=
 offline.mode=false
 override.workspace.settings=true

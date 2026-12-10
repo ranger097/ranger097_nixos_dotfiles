@@ -1,11 +1,7 @@
 { config, pkgs, inputs, ... }:{
 nixpkgs.config.allowUnfree = true;
 programs.steam.enable = true;
-programs.direnv = {
-enable = true;
-silent = true;
-nix-direnv.enable = true; };
-#nixpkgs.config.android_sdk.accept_license = true;
+
 
 nixpkgs.config.permittedInsecurePackages = [
                 "pnpm-10.29.2"
@@ -39,19 +35,10 @@ yt-dlp
 qmmp
 mpvpaper
 mpv
-wget
-git
-lsd
-dtrx
-blender
 qt5.qtwayland
 qt6.qtwayland
 pokeget-rs
-nmap
 pywal16
-#android-studio-tools
-#android-studio-full
-elephant
 timg
 xdg-desktop-portal-gtk
 hyprpolkitagent
@@ -86,25 +73,8 @@ exercism
 awww
 kitty
 firefox
-sqlmap
-hping
-maven
-gradle
-live-server
-vite
-nodejs_latest
-maven
-spring-boot-cli
-openjdk
-jdk17
-mariadb
 peaclock
 cmatrix
-postgresql
-flutter
-dart
-electron
-fuzzel
 alacritty
 xwayland-satellite
 kdePackages.filelight
@@ -114,7 +84,8 @@ qbittorrent
 seahorse
 mpv
 hollywood
-(python3.withPackages (ps: [ ps.psutil ]))
+
+
 ];
 
 fonts.packages = with pkgs;[

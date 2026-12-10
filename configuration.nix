@@ -8,6 +8,8 @@ imports = [
   ./wifi/wifi.nix
   ./development/nixvim.nix
   ./security/security.nix
+  ./development/dev_tools.nix
+  ./development/python.nix
 ];
 
 fileSystems."/" = {

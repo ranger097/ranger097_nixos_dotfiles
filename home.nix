@@ -42,19 +42,6 @@ in
     ".config/rofi/config.rasi".source = ./rofi/config.rasi;
   };
 
-programs.freetube = {
-   enable = true;
-   settings = {
-   allowDashAv1Formats = true;
-   checkForUpdates     = false;
-   defaultQuality      = "2160";
-   baseTheme           = "black";
-   hideHeaderLogo = true;
-   hideLabelsSideBar = true;
-   mainColor = "CatppuccinFrappeFlamingo";
-    secColor = "CatppuccinFrappeBlue";
-   };
-};
 
 programs.ghostty.enable = true;
 programs.ghostty.settings = {};
@@ -62,7 +49,7 @@ programs.ghostty.settings = {};
 programs.firefox = {
 enable = true;
 profiles.ranger = {
-
+isDefault = true;
 settings = {
       "browser.startup.homepage" = "https://ranger097.github.io/bookmarks/";
       "layout.css.prefers-color-scheme.content-override" = 0;
@@ -197,10 +184,19 @@ toolbarspring {
 ";
 userContent = "";
 extensions.force = true;
-bookmarks = {};
-bookmarks.force = true;
+bookmarks = {
+force = true;
+settings = [
+{
+name = "RuneStone Python DSA";
+url = "https://runestone.academy/ns/books/published/pythonds3/index.html";
+}
+
+];
 };
 };
+};
+
 
 programs.discord = {
 enable = true;
