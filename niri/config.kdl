@@ -115,7 +115,8 @@ blur {
 
 spawn-sh-at-startup "python3 /home/ranger/ranger097_nixos_dotfiles/python/theme_switcher/autostart_themes.py"
 spawn-sh-at-startup "python3 /home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/autostart_waybar_switcher.py"
-spawn-sh-at-startup "bash /home/ranger/ranger097_nixos_dotfiles/bash/startup.sh"
+//spawn-sh-at-startup "bash /home/ranger/ranger097_nixos_dotfiles/bash/startup.sh"
+spawn-sh-at-startip "python3 /home/ranger/ranger097_nixos_dotfiles/python/startup/autostart.py"
 spawn-sh-at-startup "sh -c systemctl --user import-environment DISPLAY WAYLAND_DISPLAY"
 
 
