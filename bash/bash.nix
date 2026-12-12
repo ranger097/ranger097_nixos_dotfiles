@@ -24,6 +24,7 @@ nirii = "nvim /home/ranger/ranger097_nixos_dotfiles/niri/config.kdl";
 tii = "cd /home/ranger/Projects/TimFord/";
 peaclock="peaclock --config-dir=/home/ranger/ranger097_nixos_dotfiles/peaclock";
 anime="cd ~/Anime/";
+music="python3 /home/ranger/ranger097_nixos_dotfiles/python/music_finder/music_finder.py";
 };
    
 interactiveShellInit = ''

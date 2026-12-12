@@ -28,16 +28,19 @@ disown -a
 }
 
 apps() {
-#sleep 3 &
 ghostty &
 #wifi_switch &
 #seahorse &
-update &
-elephant &
 awww-daemon &
 xwayland-satellite &
 awww-daemon --namespace backdrop &
-#DISPLAY=:0 steam &
+sh -c 'export DISPLAY=:0; systemctl --user import-environment DISPLAY WAYLAND_DISPLAY' &
+firefox --new-tab www.youtube.com &
+firefox --new-tab www.wgu.edu &
+firefox --new-tab www.github.com &
+sleep(2) &
+steam &
+niri msg action focus-column-first
 }
 
 

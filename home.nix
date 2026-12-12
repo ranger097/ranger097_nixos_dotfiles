@@ -182,7 +182,94 @@ toolbarspring {
 
 
 ";
-userContent = "";
+userContent = "
+@-moz-document domain('youtube.com') {
+* {
+font-family: Maple Mono NF CN Regular;
+}
+
+ytd-topbar-logo-renderer {
+  display: -moz-box;
+  display: none;
+  -moz-box-orient: horizontal;
+  -moz-box-direction: normal;
+  flex-direction: row;
+}
+
+.ytp-delhi-modern .ytp-chrome-controls .ytp-right-controls {
+  padding: 0 4px;
+  z-index: 59;
+  backdrop-filter: blur(20px);
+}
+
+.ytp-delhi-modern .ytp-chapter-title.ytp-button {
+  -webkit-backdrop-filter: var(--yt-frosted-glass-backdrop-filter-override,blur(16px));
+  backdrop-filter: var(--yt-frosted-glass-backdrop-filter-override,blur(16px));
+  background: var(--yt-sys-color-baseline--overlay-background-medium-light,rgba(0,0,0,.3));
+  text-shadow: 0 0 2px #000;
+  backdrop-filter: blur(20px);
+}
+
+.ytp-chrome-controls .ytp-button:not([aria-disabled='true']):not([disabled]):hover, .ytp-chrome-controls .ytp-button[aria-expanded='true'], .ytp-chrome-controls .ytp-button[aria-pressed='true'], .ytp-chrome-top .ytp-button:hover, .ytp-replay-button:hover {
+  opacity: 1;
+  -webkit-transition: opacity .1s cubic-bezier(0,0,.2,1);
+  transition: opacity .1s cubic-bezier(0,0,.2,1);
+  backdrop-filter: blur(20px);
+  border-radius: 100px;
+}
+
+
+
+.ytp-delhi-modern .ytp-time-wrapper:not(.ytp-miniplayer-ui *) {
+  min-width: 0;
+  position: relative;
+  display: inline-block;
+  height: var(--yt-delhi-pill-height,48px);
+  border-radius: 28px;
+  padding: 0 16px;
+  -webkit-backdrop-filter: var(--yt-frosted-glass-backdrop-filter-override,blur(16px));
+  backdrop-filter: var(--yt-frosted-glass-backdrop-filter-override,blur(16px));
+  background: var(--yt-sys-color-baseline--overlay-background-medium-light,rgba(0,0,0,.3));
+  text-shadow: 0 0 2px #000;
+  backdrop-filter: blur(20px);
+}
+
+
+.ytwTopBannerImageTextIconButtonedLayoutViewModelHost {
+  --yt-ad-banner-aspect-ratio: 402/80;
+  margin-bottom: 8px;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--tf3fc855af2285f5f);
+  max-width: var(--ytd-watch-flexy-sidebar-width,402px);
+  cursor: pointer;
+  display: none !important;
+  position: relative;
+}
+
+
+  ytd-app {
+  --app-drawer-width: 240px;
+  --ytd-persistent-guide-width: 240px;
+  --ytd-permission-role-bottom-bar-height: 30px;
+  --ytd-mini-guide-width: 72px;
+  --app-drawer-content-container-background-color: #000000 !important;
+  --ytd-masthead-height-accounting-for-hidden: var( --ytd-masthead-height-absolute,var(--ytd-toolbar-height) );
+  background: #000000 !important;
+  display: block;
+  left: 0;
+  min-height: 100%;
+  position: absolute;
+  right: 0;
+  top: 0;
+  scrollbar-color: var(--t4a6da19e16bf221a) transparent;
+}
+}
+
+
+
+
+";
 extensions.force = true;
 bookmarks = {
 force = true;
@@ -197,10 +284,16 @@ url = "https://runestone.academy/ns/books/published/pythonds3/index.html";
 };
 };
 
+programs.quickshell = {
+  enable = true;
+  systemd.enable = true;
+};
+
+
 
 programs.discord = {
 enable = true;
-configName = "discordcanary";
+configName = "discord";
 };
 
 programs.rofi = {
