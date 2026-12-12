@@ -1,48 +1,25 @@
-#!/usr/bin/env
-source /home/ranger/ranger097_nixos_dotfiles/bash/wifi/networks.sh
-
-startup() {
-sleep 3
-wifi_switch
-sleep 0.5
-if pgrep awww >/dev/null; then
-  echo "awww-daemon already running"
-else
-  echo "awww-daemon wasnt running"
-  awww-daemon > /dev/null 2>&1 &
-fi
-sleep 0.5
-for dir in theme_switcher bluelight_toggle waybar_switcher cache; do
-cd /home/ranger/ranger097_nixos_dotfiles/python/$dir 
-direnv allow "/home/ranger/ranger097_nixos_dotfiles/python/$dir" > /dev/null 2>&1 &
-sleep 0.5
-done
-
-DIR="/home/ranger/ranger097_nixos_dotfiles/python/cache"
-for file in theme_cache.py waybar_cache.py bluelight_toggle.py; do
-direnv exec "$DIR" python3 "$DIR/$file" > /dev/null 2>&1 &
-sleep 0.5
-done
-
-disown -a
-}
+#!/usr/bin/env bash
 
 apps() {
-ghostty &
-#wifi_switch &
-#seahorse &
-awww-daemon &
-xwayland-satellite &
-awww-daemon --namespace backdrop &
-sh -c 'export DISPLAY=:0; systemctl --user import-environment DISPLAY WAYLAND_DISPLAY' &
-firefox --new-tab www.youtube.com &
-firefox --new-tab www.wgu.edu &
-firefox --new-tab www.github.com &
-sleep(2) &
-steam &
-niri msg action focus-column-first
-}
 
+if systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP 2>/dev/null || true ;then
+  awww-daemon &
+  awww-daemon --namespace backdrop &
+fi
 
-apps
-#startup
+if xwayland-satellite ;then
+  env DISPLAY="${DISPLAY:-:0}" steam &
+fi
+
+if ghostty ;then
+   firefox \
+    --new-tab "https://www.youtube.com" \
+    --new-tab "https://www.wgu.edu" \
+    --new-tab "https://www.github.com" &
+fi
+  }
+
+if apps ;then
+  niri msg action focus-column-first
+fi
+

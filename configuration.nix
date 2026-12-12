@@ -35,6 +35,8 @@ boot = {
       ];
   };
 
+
+
     kernelPackages = pkgs.linuxPackages_latest;
     blacklistedKernelModules = [ "nouveau" ];
     initrd.kernelModules = [ "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" ];
@@ -86,6 +88,7 @@ nix.settings = {
    experimental-features = [ "nix-command" "flakes" ];
    warn-dirty = false;
 };
+
 
 # Versioning - Set to Unstable/Next Release
 system.stateVersion = "26.05"; 
