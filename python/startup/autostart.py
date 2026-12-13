@@ -39,9 +39,11 @@ open_firefox_with_tabs = (
 " --new-tab https://www.github.com"
 )
 open_steam = "steam"
+mako_notifications = "makoctl list -j"
 
 layers = subprocess.run(shlex.split(niri_msg_layers),capture_output=True, check=True).stdout
 windows = subprocess.run(shlex.split(niri_msg_windows),capture_output=True, check=True).stdout
+
 
 ghostty_id = "com.mitchellh.ghostty"
 firefox_id = "firefox"
@@ -53,6 +55,7 @@ niri_window_processes = []
 niri_layer_processes = []
 niri_window_app_id = []
 niri_layers_name = []
+mako_list = []
 
 niri_windows = json.loads(windows)
 niri_layers = json.loads(layers)
@@ -89,87 +92,81 @@ def launch( command, timer=0.5, env=None ):
     time.sleep(timer)
     return apps
 
-launch_counter = 0
+successful_notification_counter = 0
+failed_notification_counter = 0
 
 def notify(string):
     return subprocess.Popen(["notify-send",string])
 
-def pkill(command="mako", timer=3.0):
-    time.sleep(timer)
-    return subprocess.Popen(["pkill",command])
+def dismiss_notification():
+    return subprocess.Popen(["makoctl","dismiss"])
 
 for i in range(10):
     waybar = launch(niri_bottom_waybar)
     if waybar.poll() in (None,0):
-        launch_counter += 1
+        successful_notification_counter += 1
         notify(" waybar successful")
-        pkill()
         break
     else:
         if i == 9:
             notify(" waybar failed")
-            pkill()
+            failed_notification_counter += 1
 
 for i in range(10):
     awww_daemon = launch(run_awww_daemon)
     awww_daemon_backdrop = launch(run_awww_daemon_backdrop)
     if awww_daemon.poll() is None and awww_daemon_backdrop.poll() is None:
-        launch_counter += 1
+        successful_notification_counter += 1
         notify(" awww-daemon successful")
-        pkill()
         break
     else:
         if i == 9:
             notify(" awww-daemon failed")
-            pkill()
+            failed_notification_counter += 1
 
 for i in range(10):
     awww_wallpaper = launch(awww)
     if awww_wallpaper.poll() in (None,0):
-        launch_counter += 1
+        successful_notification_counter += 1
         notify(" awww wallpaper successful")
-        pkill()
         break
     else:
         if i == 9:
             notify(" awww wallpaper failed")
-            pkill()
+            failed_notification_counter += 1
 
 for i in range(10):
     run_kdl = launch(kdl)
     if run_kdl.poll() in (None,0):
-        launch_counter += 1
+        successful_notification_counter += 1
         notify(" niri kdl script successful")
-        pkill()
         break
     else:
         if i == 9:
             notify(" niri kdl script failed")
-            pkill()
+            failed_notification_counter += 1
     
 for i in range(10):
     ghostty = launch(open_ghostty)
     if ghostty.poll() in (None,0):
-        launch_counter += 1
+        successful_notification_counter += 1
         notify(" ghostty successful")
-        pkill()
         break
     else:
         if i == 9:
             notify(" ghostty failed")
-            pkill()
+            failed_notification_counter += 1
         
 for i in range(10):
     firefox = launch(open_firefox_with_tabs)
     if firefox.poll() in (None,0):
-        launch_counter += 1
+        successful_notification_counter += 1
         notify(" firefox successful")
-        pkill()
         break
     else:
         if i == 9:
             notify(" firefox failed")
-            pkill()
+            failed_notification_counter += 1
 
 for i in range(30):
     if os.path.exists("/tmp/.X11-unix/X0"):
@@ -177,16 +174,27 @@ for i in range(30):
         steam_env["DISPLAY"] = ":0"
         steam = launch(open_steam, timer=1.0, env=steam_env)
         if steam.poll() in (None,0):
-            launch_counter += 1
+            successful_notification_counter += 1
             notify(" steam successful")
-            pkill()
+            time.sleep(3)
             break
         else:
             if i == 9:
                 notify(" steam failed")
-                pkill()
+                time.sleep(3)
+                failed_notification_counter += 1
 
+notifications = subprocess.run(shlex.split(mako_notifications),capture_output=True, check=True).stdout
+mako_notes = json.loads(notifications)
 
+for note in mako_notes:
+    mako_list.append({
+    "id" : note.get("id")
+    })
+
+for note in reversed(mako_list):
+    time.sleep(1)
+    subprocess.Popen(["makoctl", "dismiss", "-n", str(note["id"])])
 
 #print(json.dumps(niri_window_processes, indent=2))
 #print(niri_window_app_id)
