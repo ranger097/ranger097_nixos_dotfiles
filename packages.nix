@@ -2,7 +2,6 @@
 nixpkgs.config.allowUnfree = true;
 programs.steam.enable = true;
 
-
 nixpkgs.config.permittedInsecurePackages = [
                 "pnpm-10.29.2"
               ];
@@ -84,8 +83,8 @@ qbittorrent
 seahorse
 mpv
 hollywood
-
-
+libnotify
+mako
 ];
 
 fonts.packages = with pkgs;[

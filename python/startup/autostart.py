@@ -91,66 +91,85 @@ def launch( command, timer=0.5, env=None ):
 
 launch_counter = 0
 
+def notify(string):
+    return subprocess.Popen(["notify-send",string])
+
+def pkill(command="mako", timer=3.0):
+    time.sleep(timer)
+    return subprocess.Popen(["pkill",command])
+
 for i in range(10):
     waybar = launch(niri_bottom_waybar)
     if waybar.poll() in (None,0):
         launch_counter += 1
-        print(" waybar successful")
+        notify(" waybar successful")
+        pkill()
         break
     else:
         if i == 9:
-            print(" waybar failed")
+            notify(" waybar failed")
+            pkill()
 
 for i in range(10):
     awww_daemon = launch(run_awww_daemon)
     awww_daemon_backdrop = launch(run_awww_daemon_backdrop)
     if awww_daemon.poll() is None and awww_daemon_backdrop.poll() is None:
         launch_counter += 1
-        print(" awww-daemon successful")
+        notify(" awww-daemon successful")
+        pkill()
         break
     else:
         if i == 9:
-            print(" awww-daemon failed")
+            notify(" awww-daemon failed")
+            pkill()
 
 for i in range(10):
     awww_wallpaper = launch(awww)
     if awww_wallpaper.poll() in (None,0):
         launch_counter += 1
-        print(" awww wallpaper successful")
+        notify(" awww wallpaper successful")
+        pkill()
         break
     else:
         if i == 9:
-            print(" awww wallpaper failed")
+            notify(" awww wallpaper failed")
+            pkill()
 
 for i in range(10):
     run_kdl = launch(kdl)
     if run_kdl.poll() in (None,0):
         launch_counter += 1
-        print(" niri kdl script successful")
+        notify(" niri kdl script successful")
+        pkill()
         break
     else:
         if i == 9:
-            print(" niri kdl script failed")
+            notify(" niri kdl script failed")
+            pkill()
     
 for i in range(10):
     ghostty = launch(open_ghostty)
     if ghostty.poll() in (None,0):
         launch_counter += 1
-        print(" ghostty successful")
+        notify(" ghostty successful")
+        pkill()
         break
     else:
         if i == 9:
-            print(" ghostty failed")
+            notify(" ghostty failed")
+            pkill()
         
 for i in range(10):
     firefox = launch(open_firefox_with_tabs)
     if firefox.poll() in (None,0):
         launch_counter += 1
-        print(" firefox successful")
+        notify(" firefox successful")
+        pkill()
         break
     else:
         if i == 9:
-            print(" firefox failed")
+            notify(" firefox failed")
+            pkill()
 
 for i in range(30):
     if os.path.exists("/tmp/.X11-unix/X0"):
@@ -159,11 +178,13 @@ for i in range(30):
         steam = launch(open_steam, timer=1.0, env=steam_env)
         if steam.poll() in (None,0):
             launch_counter += 1
-            print(" steam successful")
+            notify(" steam successful")
+            pkill()
             break
         else:
             if i == 9:
-                print(" steam failed")
+                notify(" steam failed")
+                pkill()
 
 
 
