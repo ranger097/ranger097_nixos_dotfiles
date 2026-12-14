@@ -10,6 +10,11 @@ wallpaper_directory = f"{dotfiles_dir}/wallpapers/wallpapers"
 wallpaper_list = os.listdir(wallpaper_directory)
 num_of_wallpapers = len(wallpaper_list)
 
+waybar_daemon = "python3 /home/ranger/ranger097_nixos_dotfiles/python/waybar_switcher/waybar_window_closer.py"
+
+
+
+
 with open(toggle_file, 'r') as f:
     x = int(f.readline().strip())
 
@@ -110,6 +115,17 @@ for i in range(10):
     else:
         if i == 9:
             notify(" waybar failed")
+            failed_notification_counter += 1
+
+for i in range(10):
+    waybar_d = launch(waybar_daemon)
+    if waybar_d.poll() in (None,0):
+        successful_notification_counter += 1
+        notify(" waybar daemon successful")
+        break
+    else:
+        if i == 9:
+            notify(" waybar daemon failed")
             failed_notification_counter += 1
 
 for i in range(10):

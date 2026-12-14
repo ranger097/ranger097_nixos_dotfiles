@@ -131,6 +131,8 @@ buttons = {
     }
 }
 
+
+
 if os.path.exists(button_state_file):
     with open( button_state_file, "r" ) as f:
         state = json.load(f)
@@ -175,3 +177,7 @@ else:
     print(json.dumps(buttons[button_name][current_state]), flush=True)
 
 
+
+#while True:
+#    time.sleep(10)
+#    break
