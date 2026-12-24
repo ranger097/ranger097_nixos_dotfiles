@@ -1,6 +1,7 @@
 { config, pkgs, inputs, ... }:{
 nixpkgs.config.allowUnfree = true;
 programs.steam.enable = true;
+programs.coolercontrol.enable = true;
 
 nixpkgs.config.permittedInsecurePackages = [
                 "pnpm-10.29.2"
@@ -85,6 +86,8 @@ mpv
 hollywood
 libnotify
 mako
+cava
+lm_sensors
 ];
 
 fonts.packages = with pkgs;[

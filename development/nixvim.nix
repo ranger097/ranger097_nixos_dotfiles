@@ -327,7 +327,12 @@ programs.nixvim = {
     plugins.harpoon.enable = true;
     plugins.harpoon.enableTelescope = true;
     plugins.harpoon.autoLoad = true;
-
+    plugins.nix.enable = true;
+    plugins.typescript-tools.enable = true;
+    plugins.ts-autotag.enable = true;
+    plugins.conflict.enable = true;
+    plugins.ccc.enable = true;
+    plugins.clangd-extensions.enable = true;
     plugins.cmp = {
        enable = true;
        settings.sources = [
@@ -337,21 +342,34 @@ programs.nixvim = {
        ]; 
 };
     
-    plugins.lsp.servers = {
+    plugins.lsp ={
+
+      servers = {
+      angularls.enable = true;
+      autocorrect.enable = true;
       zls.enable = true;
       pyright.enable = true;
       nixd.enable = true;
+      bashls.enable = true;
+      hyprls.enable = true;
       clangd.enable = false;
       ts_ls.enable = true;
+      superhtml.enable = true;
       html.enable = true;
+      htmx.enable = true;
       cssls.enable = false;
       gopls.enable = true;
       lua_ls.enable = true;
       svelte.enable = true;
-      tailwindcss.enable = true; 
-      #emmet_ls.enable = true; 
+      tailwindcss.enable = true;
+      postgres_lsp.enable = true;
       sqls.enable = true;
-
+      dockerls.enable = true;
+      jsonls.enable = true;
+      typos_lsp.enable = true;
+      csharp_ls.enable = true;
+      vimls.enable = true;
+      vue_ls.enable = true;
       gdscript = {
          enable = true;
          package = null; 
@@ -362,7 +380,7 @@ programs.nixvim = {
          package = null;
         };
       };  
-
+    };
       
    extraConfigLua = ''  
 
